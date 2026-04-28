@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_model_cost_attribution
+    description: >
+      Daily per-model cost attribution for all dbt models tagged by 
+      dbt Cost Radar. Joins QUERY_HISTORY with QUERY_ATTRIBUTION_HISTORY
+      using the JSON query tags set by the get_cost_radar_query_tag macro.
+    columns:
+      - name: model_cost_key
+        description: "Composite key: project|model|date"
+        tests:
+          - unique
+          - not_null
+      - name: model_name
+        description: "Name of the dbt model"
+        tests:
+          - not_null
+      - name: run_date
+        description: "Date the cost was incurred"
+        tests:
+          - not_null
+      - name: total_credits
+        description: "Total Snowflake credits attributed to this model on this day"
+      - name: estimated_cost_usd
+        description: "Estimated USD cost (credits × price_per_credit)"
+      - name: total_executions
+        description: "Number of times this model was executed"
+      - name: total_bytes_scanned
+        description: "Total bytes scanned across all executions"
+      - name: total_bytes_spilled
+        description: "Total bytes spilled to disk (indicates warehouse may be undersized)"
+
+  - name: stg_warehouse_daily_summary
+    description: >
+      Daily warehouse utilization summary showing total credits used,
+      idle credits wasted, query counts, and utilization percentage.
+    columns:
+      - name: warehouse_day_key
+        description: "Composite key: warehouse|date"
+        tests:
+          - unique
+          - not_null
+      - name: warehouse_name
+        tests:
+          - not_null
+      - name: warehouse_utilization_pct
+        description: "Percentage of credits that went to actual query execution (vs idle)"

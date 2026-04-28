@@ -1,0 +1,29 @@
+name: 'dbt_cost_radar'
+version: '0.1.0'
+config-version: 2
+
+require-dbt-version: [">=1.6.0", "<3.0.0"]
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  dbt_cost_radar:
+    staging:
+      +schema: cost_radar
+      +materialized: incremental
+      +tags: ['cost_radar']
+    marts:
+      +schema: cost_radar
+      +materialized: table
+      +tags: ['cost_radar']
+
+vars:
+  # Users configure these in their own dbt_project.yml
+  cost_radar_api_key: ""                  # Required: your dbt Cost Radar API key
+  cost_radar_api_endpoint: "https://api.dbtcostradar.dev/v1/ingest"  # Default API endpoint
+  cost_radar_lookback_days: 7             # How many days of history to process
+  cost_radar_price_per_credit: 3.00       # Your Snowflake credit price in USD
+  cost_radar_project_name: "{{ project_name }}"
+  cost_radar_database: "{{ target.database }}"
+  cost_radar_warehouse: "{{ target.warehouse }}"

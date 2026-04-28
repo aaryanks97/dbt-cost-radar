@@ -1,0 +1,10 @@
+{
+  "name": "dbt_cost_radar",
+  "version": "0.1.0",
+  "description": "Pipeline-level cost attribution for dbt + Snowflake. Track per-model costs, detect anomalies, and get AI-powered optimization recommendations.",
+  "repository": "https://github.com/YOUR_USER/dbt-cost-radar",
+  "authors": ["Aaryan"],
+  "keywords": ["snowflake", "cost", "optimization", "finops", "observability"],
+  "require-dbt-version": [">=1.6.0", "<3.0.0"],
+  "supported-databases": ["snowflake"]
+}
